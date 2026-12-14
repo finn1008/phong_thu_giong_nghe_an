@@ -1,0 +1,6 @@
+{
+  "name": "Phòng Thu Thuyết Minh — Trống đồng Đông Sơn",
+  "description": "Phòng thu tạo và xuất file âm thanh thuyết minh giọng nữ lớp 6 xứ Nghệ đồng nhất cho 9 slide bài trình bày Trống đồng Đông Sơn (Nhóm 3).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
