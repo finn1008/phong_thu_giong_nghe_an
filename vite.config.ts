@@ -10,12 +10,24 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      // Emit classic non-module HTML so dist/index.html works both over file:// (double-click)
+      // and over HTTP/HTTPS (GitHub Pages).
+      {
+        name: 'standalone-classic-html',
+        apply: 'build' as const,
+        transformIndexHtml(html: string): string {
+          return html
+            .replace(/<script\s+data-root-fallback[\s\S]*?<\/script>\s*/gi, '')
+            .replace(/<script\s+type="module"\s+crossorigin\s+/gi, '<script defer ')
+            .replace(/<script\s+type="module"\s+/gi, '<script defer ')
+            .replace(/<link\s+rel="stylesheet"\s+crossorigin\s+/gi, '<link rel="stylesheet" ');
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // "./src/assets/images/..." still resolve in production builds. Do not remove.
       {
         name: 'copy-unbundled-src-assets',
-        apply: 'build',
+        apply: 'build' as const,
         closeBundle(error?: Error): void {
           if (error) {
             return;
@@ -29,6 +41,23 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rolldownOptions: {
+        output: {
+          format: 'iife' as const,
+          name: 'NgheAnStudioApp',
+          entryFileNames: 'assets/app.js',
+          assetFileNames: (assetInfo: {names?: string[]}) => {
+            const first = assetInfo.names?.[0] || '';
+            if (first.endsWith('.css')) {
+              return 'assets/app.css';
+            }
+            return 'assets/[name]-[hash][extname]';
+          },
+          codeSplitting: false,
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

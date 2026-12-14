@@ -151,6 +151,15 @@ export default function App() {
       }
     });
 
+    if (
+      typeof window !== 'undefined' &&
+      (window.location.protocol === 'file:' || window.location.hostname.endsWith('.github.io'))
+    ) {
+      setHasBackend(false);
+      setHasServerApiKey(false);
+      return;
+    }
+
     fetch('/api/health')
       .then(async (res) => {
         const contentType = res.headers.get('content-type') || '';

@@ -19,6 +19,23 @@
   <body class="bg-[#F8F6F1] text-[#1C1917] antialiased selection:bg-[#78350F]/15 selection:text-[#1C1917]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script data-root-fallback>
+      (function () {
+        function mountBuiltBundle() {
+          var root = document.getElementById('root');
+          if (!root || root.childElementCount > 0) return;
+          var script = document.createElement('script');
+          script.src = './dist/assets/app.js';
+          document.body.appendChild(script);
+        }
+        if (window.location.protocol === 'file:') {
+          mountBuiltBundle();
+        } else {
+          window.addEventListener('load', function () {
+            setTimeout(mountBuiltBundle, 350);
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
-
